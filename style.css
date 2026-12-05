@@ -42,3 +42,9 @@
 @media (max-width:760px){
   #board{width:calc(100% + 20px);max-width:none;margin-inline:-10px;border:0;box-shadow:none;aspect-ratio:1 / 1}
 }
+
+/* Board art refinement: stronger faction contrast and a lighter icon shadow. */
+.sq .piece-icon{filter:drop-shadow(0 1px .5px #0003)}
+.sq .piece-portrait{border-width:6px}
+.sq .piece-placeholder.piece-emblem.faction-black{background:var(--faction-ink);color:var(--faction);border-color:var(--faction-rim)}
+@media(max-width:760px){.sq .piece-portrait{border-width:4px}}
