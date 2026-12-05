@@ -1,0 +1,4099 @@
+[
+  {
+    "name": "Pawn",
+    "id": "pawn",
+    "symbol": "p",
+    "salary": 0,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/pawn-white.png",
+        "project": "projects/pawn-white.faerie.json",
+        "rules": "Steps forward 1, or 2 on its first move. Captures only diagonally forward.\n• Promotes • En Passant •",
+        "printedSalary": 1,
+        "movements": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "move"
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "step",
+            "role": "move"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "capture"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "capture"
+          }
+        ],
+        "glyph": "pawn"
+      },
+      "black": {
+        "card": "cards/pawn-black.png",
+        "project": "projects/pawn-black.faerie.json",
+        "rules": "Steps forward 1, or 2 on its first move. Captures only diagonally forward.\n• Promotes • En Passant •",
+        "printedSalary": 1,
+        "movements": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "move"
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "step",
+            "role": "move"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "capture"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "capture"
+          }
+        ],
+        "glyph": "pawn"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "King",
+    "id": "king",
+    "symbol": "k",
+    "salary": 0,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/king-white.png",
+        "project": "projects/king-white.faerie.json",
+        "rules": "Steps in any direction\n• Royal • Castles •",
+        "printedSalary": 1,
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "king"
+      },
+      "black": {
+        "card": "cards/king-black.png",
+        "project": "projects/king-black.faerie.json",
+        "rules": "Steps in any direction\n• Royal • Castles •",
+        "printedSalary": 1,
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "king"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Wazir",
+    "id": "wazir",
+    "symbol": "w",
+    "salary": 1,
+    "betza": "W",
+    "art": {
+      "white": {
+        "card": "cards/wazir-white.png",
+        "project": "projects/wazir-white.faerie.json",
+        "rules": "Steps orthogonally",
+        "printedSalary": 1,
+        "icon": "assets/icons/Black_wazir.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:Black_wazir.svg"
+      },
+      "black": {
+        "card": "cards/wazir-black.png",
+        "project": "projects/wazir-black.faerie.json",
+        "rules": "Steps orthogonally",
+        "printedSalary": 1,
+        "icon": "assets/icons/Black_wazir.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:Black_wazir.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Ferz",
+    "id": "ferz",
+    "symbol": "f",
+    "salary": 1,
+    "betza": "F",
+    "art": {
+      "white": {
+        "card": "cards/ferz-white.png",
+        "project": "projects/ferz-white.faerie.json",
+        "rules": "Steps diagonally",
+        "printedSalary": 1,
+        "icon": "assets/icons/BLACK_CHESS_FERZ.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:BLACK_CHESS_FERZ.svg"
+      },
+      "black": {
+        "card": "cards/ferz-black.png",
+        "project": "projects/ferz-black.faerie.json",
+        "rules": "Steps diagonally",
+        "printedSalary": 1,
+        "icon": "assets/icons/BLACK_CHESS_FERZ.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:BLACK_CHESS_FERZ.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Frog",
+    "id": "frog",
+    "symbol": "o",
+    "salary": 1,
+    "betza": "D",
+    "art": {
+      "white": {
+        "card": "cards/frog-white.png",
+        "project": "projects/frog-white.faerie.json",
+        "rules": "Leaps (2,0)",
+        "printedSalary": 2,
+        "icon": "assets/icons/faerie-chess-frog.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-frog.svg"
+      },
+      "black": {
+        "card": "cards/frog-black.png",
+        "project": "projects/frog-black.faerie.json",
+        "rules": "Leaps (2,0)",
+        "printedSalary": 2,
+        "icon": "assets/icons/faerie-chess-frog.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-frog.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Elephant",
+    "id": "elephant",
+    "symbol": "e",
+    "salary": 1,
+    "betza": "A",
+    "art": {
+      "white": {
+        "card": "cards/elephant-white.png",
+        "project": "projects/elephant-white.faerie.json",
+        "rules": "Leaps (2,2)",
+        "printedSalary": 2,
+        "icon": "assets/icons/White_alfil.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:White_alfil.svg"
+      },
+      "black": {
+        "card": "cards/elephant-black.png",
+        "project": "projects/elephant-black.faerie.json",
+        "rules": "Leaps (2,2)",
+        "printedSalary": 2,
+        "icon": "assets/icons/White_alfil.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:White_alfil.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Kirin",
+    "id": "kirin",
+    "symbol": "i",
+    "salary": 2,
+    "betza": "FD",
+    "art": {
+      "white": {
+        "card": "cards/kirin-white.png",
+        "project": "projects/kirin-white.faerie.json",
+        "rules": "Leaps (2,0) or steps diagonally",
+        "printedSalary": 3,
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "kirin"
+      },
+      "black": {
+        "card": "cards/kirin-black.png",
+        "project": "projects/kirin-black.faerie.json",
+        "rules": "Leaps (2,0) or steps diagonally",
+        "printedSalary": 3,
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "kirin"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Knight",
+    "id": "knight",
+    "symbol": "n",
+    "salary": 3,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/knight-white.png",
+        "project": "projects/knight-white.faerie.json",
+        "rules": "Leaps (2,1)",
+        "printedSalary": 3,
+        "icon": "assets/icons/Chess_tile_nd.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_nd.svg"
+      },
+      "black": {
+        "card": "cards/knight-black.png",
+        "project": "projects/knight-black.faerie.json",
+        "rules": "Leaps (2,1)",
+        "printedSalary": 3,
+        "icon": "assets/icons/Chess_tile_nd.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_nd.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Bishop",
+    "id": "bishop",
+    "symbol": "b",
+    "salary": 3,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/bishop-white.png",
+        "project": "projects/bishop-white.faerie.json",
+        "rules": "Slides diagonally",
+        "printedSalary": 3,
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "bishop"
+      },
+      "black": {
+        "card": "cards/bishop-black.png",
+        "project": "projects/bishop-black.faerie.json",
+        "rules": "Slides diagonally",
+        "printedSalary": 3,
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "bishop"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Jester",
+    "id": "jester",
+    "symbol": "j",
+    "salary": 3,
+    "betza": "WF",
+    "art": {
+      "white": {
+        "card": "cards/jester-white.png",
+        "project": "projects/jester-white.faerie.json",
+        "rules": "Steps in any direction",
+        "printedSalary": 3,
+        "icon": "assets/icons/Roque.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:Roque.svg"
+      },
+      "black": {
+        "card": "cards/jester-black.png",
+        "project": "projects/jester-black.faerie.json",
+        "rules": "Steps in any direction",
+        "printedSalary": 3,
+        "icon": "assets/icons/Roque.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:Roque.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Camel",
+    "id": "camel",
+    "symbol": "m",
+    "salary": 3,
+    "betza": "C",
+    "art": {
+      "white": {
+        "card": "cards/camel-white.png",
+        "project": "projects/camel-white.faerie.json",
+        "rules": "Leaps (3,1)",
+        "printedSalary": 3,
+        "icon": "assets/icons/Black_chess_camel.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Black_chess_camel.svg"
+      },
+      "black": {
+        "card": "cards/camel-black.png",
+        "project": "projects/camel-black.faerie.json",
+        "rules": "Leaps (3,1)",
+        "printedSalary": 3,
+        "icon": "assets/icons/Black_chess_camel.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Black_chess_camel.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Phoenix",
+    "id": "phoenix",
+    "symbol": "h",
+    "salary": 3,
+    "betza": "WA",
+    "art": {
+      "white": {
+        "card": "cards/phoenix-white.png",
+        "project": "projects/phoenix-white.faerie.json",
+        "rules": "Leaps (2,2) or steps orthogonally",
+        "printedSalary": 4,
+        "icon": "assets/icons/faerie-chess-eagle.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-eagle.svg"
+      },
+      "black": {
+        "card": "cards/phoenix-black.png",
+        "project": "projects/phoenix-black.faerie.json",
+        "rules": "Leaps (2,2) or steps orthogonally",
+        "printedSalary": 4,
+        "icon": "assets/icons/faerie-chess-eagle.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-eagle.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Zebra",
+    "id": "zebra",
+    "symbol": "z",
+    "salary": 4,
+    "betza": "Z",
+    "art": {
+      "white": {
+        "card": "cards/zebra-white.png",
+        "project": "projects/zebra-white.faerie.json",
+        "rules": "Leaps (3,2)",
+        "printedSalary": 4,
+        "icon": "assets/icons/Chess_Zlt45.svg",
+        "movements": [
+          {
+            "dx": 3,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_Zlt45.svg"
+      },
+      "black": {
+        "card": "cards/zebra-black.png",
+        "project": "projects/zebra-black.faerie.json",
+        "rules": "Leaps (3,2)",
+        "printedSalary": 4,
+        "icon": "assets/icons/Chess_Zdt45.svg",
+        "movements": [
+          {
+            "dx": 3,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_Zdt45.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Fox",
+    "id": "fox",
+    "symbol": "f",
+    "salary": 4,
+    "betza": "W-F",
+    "art": {
+      "white": {
+        "card": "cards/fox-white.png",
+        "project": "projects/fox-white.faerie.json",
+        "rules": "Steps orthogonally, then may step diagonally. If the first step captures, the second can't.",
+        "printedSalary": 4,
+        "icon": "assets/icons/faerie-chess-fox.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": -1
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": -1
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": 1
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": 1
+          }
+        ],
+        "glyph": "lib:faerie-chess-fox.svg"
+      },
+      "black": {
+        "card": "cards/fox-black.png",
+        "project": "projects/fox-black.faerie.json",
+        "rules": "Steps orthogonally, then may step diagonally. If the first step captures, the second can't.",
+        "printedSalary": 4,
+        "icon": "assets/icons/faerie-chess-fox.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 0
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 0
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": -1
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": -1
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": 1
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 0,
+            "fromY": 1
+          }
+        ],
+        "glyph": "lib:faerie-chess-fox.svg"
+      }
+    },
+    "experimental": false,
+    "bent": true
+  },
+  {
+    "name": "Rook",
+    "id": "rook",
+    "symbol": "r",
+    "salary": 5,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/rook-white.png",
+        "project": "projects/rook-white.faerie.json",
+        "rules": "Slides orthogonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/Chess_tile_rd.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 3,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -3,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_rd.svg"
+      },
+      "black": {
+        "card": "cards/rook-black.png",
+        "project": "projects/rook-black.faerie.json",
+        "rules": "Slides orthogonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/Chess_tile_rd.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 3,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -3,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_rd.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Elk",
+    "id": "elk",
+    "symbol": "l",
+    "salary": 5,
+    "betza": "CW",
+    "art": {
+      "white": {
+        "card": "cards/elk-white.png",
+        "project": "projects/elk-white.faerie.json",
+        "rules": "Leaps (3,1) or steps orthogonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/faerie-chess-elk.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-elk.svg"
+      },
+      "black": {
+        "card": "cards/elk-black.png",
+        "project": "projects/elk-black.faerie.json",
+        "rules": "Leaps (3,1) or steps orthogonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/faerie-chess-elk.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-elk.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Viper",
+    "id": "viper",
+    "symbol": "x",
+    "salary": 5,
+    "betza": "BD",
+    "art": {},
+    "experimental": true
+  },
+  {
+    "name": "Paladin",
+    "id": "paladin",
+    "symbol": "v",
+    "salary": 6,
+    "betza": "BW",
+    "art": {
+      "white": {
+        "card": "cards/paladin-white.png",
+        "project": "projects/paladin-white.faerie.json",
+        "rules": "Slides diagonally or\nsteps in any direction.",
+        "printedSalary": 6,
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "archbishop"
+      },
+      "black": {
+        "card": "cards/paladin-black.png",
+        "project": "projects/paladin-black.faerie.json",
+        "rules": "Slides diagonally or\nsteps in any direction.",
+        "printedSalary": 6,
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "archbishop"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Centaur",
+    "id": "centaur",
+    "symbol": "c",
+    "salary": 7,
+    "betza": "NWF",
+    "art": {
+      "white": {
+        "card": "cards/centaur-white.png",
+        "project": "projects/centaur-white.faerie.json",
+        "rules": "Leaps (2,1) or steps any direction",
+        "printedSalary": 7,
+        "icon": "assets/icons/faerie-chess-centaur-archer.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:faerie-chess-centaur-archer.svg"
+      },
+      "black": {
+        "card": "cards/centaur-black.png",
+        "project": "projects/centaur-black.faerie.json",
+        "rules": "Leaps (2,1) or steps any direction",
+        "printedSalary": 7,
+        "icon": "assets/icons/faerie-chess-centaur-archer.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          }
+        ],
+        "glyph": "lib:faerie-chess-centaur-archer.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Tower",
+    "id": "tower",
+    "symbol": "t",
+    "salary": 7,
+    "betza": "RF",
+    "art": {
+      "white": {
+        "card": "cards/tower-white.png",
+        "project": "projects/tower-white.faerie.json",
+        "rules": "Slides orthogonally or\nsteps in any direction.",
+        "printedSalary": 7,
+        "icon": "assets/icons/Chess_Mdt45.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_Mdt45.svg"
+      },
+      "black": {
+        "card": "cards/tower-black.png",
+        "project": "projects/tower-black.faerie.json",
+        "rules": "Slides orthogonally or\nsteps in any direction.",
+        "printedSalary": 7,
+        "icon": "assets/icons/Chess_Mdt45.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_Mdt45.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Unicorn",
+    "id": "unicorn",
+    "symbol": "u",
+    "salary": 7,
+    "betza": "NC",
+    "art": {
+      "white": {
+        "card": "cards/unicorn-white.png",
+        "project": "projects/unicorn-white.faerie.json",
+        "rules": "Leaps (2,1) or (3,1)",
+        "printedSalary": 6,
+        "icon": "assets/icons/Chess_Udt45.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_Udt45.svg"
+      },
+      "black": {
+        "card": "cards/unicorn-black.png",
+        "project": "projects/unicorn-black.faerie.json",
+        "rules": "Leaps (2,1) or (3,1)",
+        "printedSalary": 6,
+        "icon": "assets/icons/Chess_Udt45.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -3,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 3,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:Chess_Udt45.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Princess",
+    "id": "princess",
+    "symbol": "s",
+    "salary": 8,
+    "betza": "BN",
+    "art": {
+      "white": {
+        "card": "cards/princess-white.png",
+        "project": "projects/princess-white.faerie.json",
+        "rules": "Leaps (2,1) or slides diagonally",
+        "printedSalary": 8,
+        "icon": "assets/icons/faerie-chess-princess.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-princess.svg"
+      },
+      "black": {
+        "card": "cards/princess-black.png",
+        "project": "projects/princess-black.faerie.json",
+        "rules": "Leaps (2,1) or slides diagonally",
+        "printedSalary": 8,
+        "icon": "assets/icons/faerie-chess-princess.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-princess.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Gryphon",
+    "id": "gryphon",
+    "symbol": "g",
+    "salary": 9,
+    "betza": "F-R",
+    "art": {
+      "white": {
+        "card": "cards/gryphon-white.png",
+        "project": "projects/gryphon-white.faerie.json",
+        "rules": "Steps diagonally, may then slide outward orthogonally. Capturing ends movement.",
+        "printedSalary": 9,
+        "icon": "assets/icons/faerie-chess-gryphon.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-gryphon.svg"
+      },
+      "black": {
+        "card": "cards/gryphon-black.png",
+        "project": "projects/gryphon-black.faerie.json",
+        "rules": "Steps diagonally, may then slide outward orthogonally. Capturing ends movement.",
+        "printedSalary": 9,
+        "icon": "assets/icons/faerie-chess-gryphon.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": 1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": 1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "slide",
+            "role": "both",
+            "fromX": -1,
+            "fromY": -1,
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-gryphon.svg"
+      }
+    },
+    "experimental": false,
+    "bent": true
+  },
+  {
+    "name": "Prince",
+    "id": "prince",
+    "symbol": "a",
+    "salary": 9,
+    "betza": "RN",
+    "art": {
+      "white": {
+        "card": "cards/prince-white.png",
+        "project": "projects/prince-white.faerie.json",
+        "rules": "Leaps (2,1) or slides orthogonally",
+        "printedSalary": 9,
+        "icon": "assets/icons/faerie-chess-prince.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          }
+        ],
+        "glyph": "lib:faerie-chess-prince.svg"
+      },
+      "black": {
+        "card": "cards/prince-black.png",
+        "project": "projects/prince-black.faerie.json",
+        "rules": "Leaps (2,1) or slides orthogonally",
+        "printedSalary": 9,
+        "icon": "assets/icons/faerie-chess-prince.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          }
+        ],
+        "glyph": "lib:faerie-chess-prince.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Queen",
+    "id": "queen",
+    "symbol": "q",
+    "salary": 9,
+    "betza": "",
+    "art": {
+      "white": {
+        "card": "cards/queen-white.png",
+        "project": "projects/queen-white.faerie.json",
+        "rules": "Slides in any direction",
+        "printedSalary": 9,
+        "icon": "assets/icons/Chess_tile_qd.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_qd.svg"
+      },
+      "black": {
+        "card": "cards/queen-black.png",
+        "project": "projects/queen-black.faerie.json",
+        "rules": "Slides in any direction",
+        "printedSalary": 9,
+        "icon": "assets/icons/Chess_tile_qd.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:Chess_tile_qd.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Dragon",
+    "id": "dragon",
+    "symbol": "d",
+    "salary": 15,
+    "betza": "QN",
+    "art": {
+      "white": {
+        "card": "cards/dragon-white.png",
+        "project": "projects/dragon-white.faerie.json",
+        "rules": "Leaps (2,1) or slides\nin any direction.",
+        "printedSalary": 15,
+        "icon": "assets/icons/faerie-chess-dragon.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-dragon.svg"
+      },
+      "black": {
+        "card": "cards/dragon-black.png",
+        "project": "projects/dragon-black.faerie.json",
+        "rules": "Leaps (2,1) or slides\nin any direction.",
+        "printedSalary": 15,
+        "icon": "assets/icons/faerie-chess-dragon.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-dragon.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Lion",
+    "id": "lion",
+    "symbol": "",
+    "salary": 19,
+    "betza": null,
+    "art": {
+      "white": {
+        "card": "cards/lion-white.png",
+        "project": "projects/lion-white.faerie.json",
+        "rules": "Steps in any direction, then may step again in any direction. Capturing on either or both.",
+        "printedSalary": 13,
+        "icon": "assets/icons/faerie-chess-lion.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          }
+        ],
+        "glyph": "lib:faerie-chess-lion.svg"
+      },
+      "black": {
+        "card": "cards/lion-black.png",
+        "project": "projects/lion-black.faerie.json",
+        "rules": "Steps in any direction, then may step again in any direction. Capturing on either or both.",
+        "printedSalary": 13,
+        "icon": "assets/icons/faerie-chess-lion.svg",
+        "movements": [
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "step",
+            "role": "both",
+            "fromX": 1,
+            "fromY": 1
+          }
+        ],
+        "glyph": "lib:faerie-chess-lion.svg"
+      }
+    },
+    "experimental": true
+  },
+  {
+    "name": "Hawk",
+    "id": "hawk",
+    "symbol": "y",
+    "salary": 5,
+    "betza": "ND",
+    "art": {},
+    "experimental": true
+  },
+  {
+    "name": "Falcon",
+    "id": "falcon",
+    "symbol": "g",
+    "salary": 5,
+    "betza": "NA",
+    "art": {},
+    "experimental": true
+  },
+  {
+    "name": "Ram",
+    "id": "ram",
+    "symbol": "",
+    "salary": 3,
+    "betza": null,
+    "art": {},
+    "experimental": true
+  },
+  {
+    "name": "Lynx",
+    "id": "lynx",
+    "symbol": "",
+    "salary": 5,
+    "betza": null,
+    "art": {},
+    "experimental": true
+  }
+]
