@@ -75,3 +75,7 @@
 .promotion-art{position:relative;display:grid;place-items:center;width:100%;max-width:88px;aspect-ratio:1;background:#d6c1a1;border-radius:3px;overflow:hidden;pointer-events:none}
 .promotion-name{font-size:11px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 @media(max-width:760px){.promotion-choices{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}.promotion-panel{padding:8px}.promotion-cover{padding:8px}}
+
+/* Army settings above the board; keep player-specific actions compact. */
+.army-settings{margin-top:0}.army-settings label{display:inline-flex;align-items:center;gap:4px}.army-actions{display:flex;flex-wrap:wrap;gap:4px}.army-actions button{padding:7px 9px}
+@media(max-width:760px){.army-actions button{padding:6px 8px}.armybar{gap:5px}}
