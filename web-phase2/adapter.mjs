@@ -40,19 +40,21 @@ export function createAdapter({config,workerFactory,timeout=45000}) {
       if(path!=='/api/engine')throw Error('This function is only available in the installed Laboratory.');
       const action=data.action??'position';
       if(action==='counter-close')return serialized(()=>({closed:true})); // bridge clears search per request and replaces old variant
-      if(!['position','analyze','counter'].includes(action))throw Error('Unsupported engine action.');
+      if(!['position','analyze','counter','computer'].includes(action))throw Error('Unsupported engine action.');
       const c=config(data.armies), moves=data.moves??[];
       if(!Array.isArray(moves)||moves.length>1000||moves.some(m=>typeof m!=='string'||!(/^[a-h][1-8][a-h][1-8][a-z]?$/.test(m))))throw Error('Invalid move list.');
       if(action==='counter'&&moves.length)throw Error('Counter search requires a starting position.');
       const ms=Number(data.ms??(action==='counter'?100:800));
       if(action!=='position'&&!Number.isFinite(ms))throw Error('Invalid search time.');
-      const request={ini:c.ini,fen:c.fen,moves:moves.slice(),mode:action==='position'?'position':'movetime',limit:action==='position'?0:Math.max(100,Math.min(10000,Math.trunc(ms)))};
+      const elo=action==='computer'?data.elo:null;
+      if(action==='computer'&&elo!==null&&(!Number.isInteger(elo)||elo<500||elo>2850||elo%50!==0))throw Error('Invalid computer strength.');
+      const request={ini:c.ini,fen:c.fen,moves:moves.slice(),mode:action==='position'?'position':'movetime',limit:action==='position'?0:Math.max(100,Math.min(10000,Math.trunc(ms))),...(action==='computer'?{elo}:{})};
       return serialized(async()=>{
         const engineName=await identify();const r=await send('run',request);
         if(!moves.length&&r.fen.split(' ')[0]!==c.fen.split(' ')[0])throw Error('Engine did not load the expected variant position.');
         const {raw,perft,nodes,...rest}=r;
         if(action==='counter'&&!r.score)throw Error('No counter evaluation returned.');
-        return {...rest,symbols:c.symbols,identityVersion:c.identityVersion,name:engineName,network:'classical'};
+        return {...rest,...(action==='computer'?{score:null,pv:[],depth:null,bound:false}:{}),symbols:c.symbols,identityVersion:c.identityVersion,name:engineName,network:'classical'};
       });
     }
   };
