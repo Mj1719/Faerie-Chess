@@ -23,20 +23,20 @@
 
 /* Board presentation only; card artwork in the catalog and inspection is unchanged. */
 .piece-view{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-.sq .board-piece{display:block;width:94%;height:94%;min-width:0;min-height:0;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;--faction:#92283b;--faction-ink:#fae5bc;--faction-rim:#c69a5c}
-.sq .board-piece.faction-black{--faction:#172b47;--faction-ink:#f4cf90}
-.sq .piece-icon{width:100%;height:100%;transform:scale(1.12);filter:drop-shadow(0 1px 1px #0005)}
-.sq .piece-emblem{width:100%;height:100%;filter:drop-shadow(0 1px 1px #0005)}
-.sq .piece-portrait{object-fit:cover;border:3px solid var(--faction);box-shadow:0 0 0 1px var(--faction-rim),0 1px 2px #0007}
-.sq .piece-placeholder{display:grid;place-items:center;background:var(--faction);color:var(--faction-ink);font:700 clamp(10px,2.5vw,22px) Georgia,serif;letter-spacing:0;border:2px solid var(--faction-rim);transform:none}
-.sq .piece-placeholder.piece-icon{width:72%;height:72%;border-radius:8%;border-width:1px}
-.sq .piece-placeholder.piece-emblem{width:88%;height:88%;border-radius:50%}
-@media(max-width:760px){.sq .piece-portrait{border-width:2px}}
+:is(.sq,.promotion-art) .board-piece{display:block;width:94%;height:94%;min-width:0;min-height:0;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-select:none;--faction:#92283b;--faction-ink:#fae5bc;--faction-rim:#c69a5c}
+:is(.sq,.promotion-art) .board-piece.faction-black{--faction:#172b47;--faction-ink:#f4cf90}
+:is(.sq,.promotion-art) .piece-icon{width:100%;height:100%;transform:scale(1.12);filter:drop-shadow(0 1px 1px #0005)}
+:is(.sq,.promotion-art) .piece-emblem{width:100%;height:100%;filter:drop-shadow(0 1px 1px #0005)}
+:is(.sq,.promotion-art) .piece-portrait{object-fit:cover;border:3px solid var(--faction);box-shadow:0 0 0 1px var(--faction-rim),0 1px 2px #0007}
+:is(.sq,.promotion-art) .piece-placeholder{display:grid;place-items:center;background:var(--faction);color:var(--faction-ink);font:700 clamp(10px,2.5vw,22px) Georgia,serif;letter-spacing:0;border:2px solid var(--faction-rim);transform:none}
+:is(.sq,.promotion-art) .piece-placeholder.piece-icon{width:72%;height:72%;border-radius:8%;border-width:1px}
+:is(.sq,.promotion-art) .piece-placeholder.piece-emblem{width:88%;height:88%;border-radius:50%}
+@media(max-width:760px){:is(.sq,.promotion-art) .piece-portrait{border-width:2px}}
 
 /* Keep board art sized against the square, not the intrinsic image/grid track. */
 .sq{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-.sq .board-piece{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;box-sizing:border-box}
-.sq .piece-icon{transform:none}
+:is(.sq,.promotion-art) .board-piece{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;box-sizing:border-box}
+:is(.sq,.promotion-art) .piece-icon{transform:none}
 
 /* Mobile board: bleed through main's 10px gutters, keep controls inset. */
 @media (max-width:760px){
@@ -44,10 +44,10 @@
 }
 
 /* Board art refinement: stronger faction contrast and a lighter icon shadow. */
-.sq .piece-icon{filter:drop-shadow(0 1px .5px #0003)}
-.sq .piece-portrait{border-width:6px}
-.sq .piece-placeholder.piece-emblem.faction-black{background:var(--faction-ink);color:var(--faction);border-color:var(--faction-rim)}
-@media(max-width:760px){.sq .piece-portrait{border-width:4px}}
+:is(.sq,.promotion-art) .piece-icon{filter:drop-shadow(0 1px .5px #0003)}
+:is(.sq,.promotion-art) .piece-portrait{border-width:6px}
+:is(.sq,.promotion-art) .piece-placeholder.piece-emblem.faction-black{background:var(--faction-ink);color:var(--faction);border-color:var(--faction-rim)}
+@media(max-width:760px){:is(.sq,.promotion-art) .piece-portrait{border-width:4px}}
 
 /* Opponent-only difficulty, independent of the analysis time control. */
 .computer-strength{display:flex;flex:1 1 205px;max-width:270px;min-width:0;flex-direction:column;gap:2px;padding:2px 4px}
@@ -56,3 +56,22 @@
 #computerStrengthValue{color:var(--gold);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #computerStrength{width:100%;min-width:0;accent-color:var(--gold);padding:0;margin:0;height:24px;cursor:pointer}
 @media(max-width:760px){.computer-strength{flex:1 1 100%;max-width:none;padding:2px 0}}
+
+/* Board interaction feedback. Keep existing yellow legal-move dots. */
+.sq.last-move:before{content:'';position:absolute;inset:0;background:rgba(245,205,92,.28);pointer-events:none;z-index:0}
+.sq.potential:after{content:'';width:18%;aspect-ratio:1;background:#9da3a5e6;border-radius:50%;position:absolute;pointer-events:none;box-shadow:0 0 0 1px #43484b;z-index:3}
+.sq.capture:after{content:'';position:absolute;inset:0;background:rgba(186,36,43,.30);box-shadow:inset 0 0 0 3px rgba(190,37,44,.75);pointer-events:none;z-index:3}
+.sq.movement-ghost{border:0;box-shadow:none;outline:none;display:block}
+
+/* Promotion picker: board artwork, with inspector left accessible. */
+#board{position:relative}
+.promotion-cover{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#111b2460;padding:10px;touch-action:manipulation}
+.promotion-panel{width:min(100%,460px);max-height:100%;overflow:auto;padding:10px;background:var(--panel);border:1px solid var(--gold);border-radius:8px;box-shadow:0 4px 20px #0008}
+.promotion-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:var(--gold)}
+.promotion-heading button{padding:5px 9px}
+.promotion-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:6px}
+.promotion-option{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:4px;border:1px solid var(--line);background:#34423e}
+.promotion-option:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.promotion-art{position:relative;display:grid;place-items:center;width:100%;max-width:88px;aspect-ratio:1;background:#d6c1a1;border-radius:3px;overflow:hidden;pointer-events:none}
+.promotion-name{font-size:11px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+@media(max-width:760px){.promotion-choices{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}.promotion-panel{padding:8px}.promotion-cover{padding:8px}}
