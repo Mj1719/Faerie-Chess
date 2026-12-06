@@ -79,3 +79,23 @@
 /* Army settings above the board; keep player-specific actions compact. */
 .army-settings{margin-top:0}.army-settings label{display:inline-flex;align-items:center;gap:4px}.army-actions{display:flex;flex-wrap:wrap;gap:4px}.army-actions button{padding:7px 9px}
 @media(max-width:760px){.army-actions button{padding:6px 8px}.armybar{gap:5px}}
+
+/* Mobile inspector: immediately after board/player actions, before recruitment. */
+.inspection-support{display:none}
+@media(max-width:760px){
+  aside>.inspect{order:-1}
+  .inspect:has(#inspect.has-piece)>h2{display:none}
+  .inspect #inspect.has-piece{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;min-height:0}
+  .inspect #inspect.has-piece .artcol,.inspect #inspect.has-piece .detail{display:contents}
+  .inspect .inspection-heading{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:6px;min-width:0}
+  .inspect .inspection-heading h3{display:flex;align-items:baseline;gap:5px;white-space:nowrap;margin:0;font:clamp(14px,4.1vw,20px) Georgia,serif}
+  .inspect .inspection-heading h3::before{content:'Piece Inspection:';color:var(--gold)}
+  .inspect .inspection-heading img,.inspect .inspection-heading .glyph{width:28px!important;height:28px;flex:0 0 28px;object-fit:contain}
+  .inspect .artcol .inspection-card{grid-column:1;grid-row:2;width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;justify-self:center}
+  .inspect .artcol .diagram{grid-column:2;grid-row:2;width:100%;max-width:220px;aspect-ratio:1;height:auto;margin:0;justify-self:center}
+  .inspect .inspection-notation{display:none}
+  .inspect .inspection-rules{grid-column:1/-1;grid-row:3;margin:0;line-height:1.45;white-space:pre-line}
+  .inspect .inspection-support{display:block;grid-column:1/-1;margin:0}
+  .inspect .detail>label,.inspect .detail>p.muted{grid-column:1/-1}
+  .inspect .detail>p:empty{display:none}
+}
