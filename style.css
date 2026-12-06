@@ -210,3 +210,8 @@ a{color:var(--gold);text-underline-offset:3px}
   .inspect .inspection-heading h3{color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){button:not(.sq){transition:none}}
+
+/* Match result: readable across all board views, without hiding the final position. */
+.game-result-banner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:9;pointer-events:none;text-align:center;padding:clamp(12px,3vw,24px) 8px;background:linear-gradient(90deg,#102d20f5,#17432cf5,#102d20f5);border-block:2px solid var(--gold);box-shadow:0 5px 18px #0008;color:#f3deb0;font-family:Georgia,serif;font-size:clamp(18px,3.4vw,30px);line-height:1.2;text-shadow:0 1px 2px #000;overflow-wrap:anywhere;animation:result-reveal .22s ease-out}
+@keyframes result-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.game-result-banner{animation:none}}

@@ -30,8 +30,64 @@ function boardPiece(p){
   const e=img(path,cls);e.onerror=()=>e.replaceWith(fallback());return e;
 }
 const counterBusy=()=>typeof counterActive!=='undefined'&&counterActive;
-const computerTurn=()=>mode==='play'&&gameType==='computer'&&!!position?.legal.length&&position.fen.split(' ')[1]!==humanSide;
-const turnMessage=()=>!position?.legal.length?'No legal moves — game ended.':gameType==='computer'?(computerTurn()?'Computer to move.':'Your move.'):(position.fen.split(' ')[1]==='w'?'White':'Black')+' to move.';
+const computerTurn=()=>mode==='play'&&gameType==='computer'&&!gameResult&&!!position?.legal.length&&position.fen.split(' ')[1]!==humanSide;
+// Match results are separate from search scores. A mate forecast is not a finished game.
+let gameResult=null, repetitionHistory=[], resultDismissed=false;
+function repetitionKey(j){
+  const [placement,turn,rights,ep]=j.fen.split(' ');
+  const board=boardData(j);
+  const pieces=board.flat().map(p=>p?[p.side,p.id]:null);
+  // An en-passant target only distinguishes positions if a legal capture exists.
+  const usableEp=ep!=='-'&&j.legal.some(m=>m.slice(2,4)===ep&&m[0]!==m[2]&&squareAt(board,m.slice(0,2))?.id==='pawn');
+  return JSON.stringify([pieces,turn,rights.split('').sort().join(''),usableEp?ep:'-']);
+}
+function detectGameResult(j,history){
+  if(!j)return null;
+  const [,turn,,,halfmove]=j.fen.split(' ');
+  if(!j.legal.length){
+    // Prefer the engine's checkers, with a board-based fallback for older transports.
+    const checkers=Array.isArray(j.checkers)?j.checkers:typeof j.checkers==='string'?j.checkers.trim().split(/\s+/).filter(Boolean):null;
+    const inCheck=checkers!==null?checkers.length>0:terminalKingInCheck(j,turn);
+    if(inCheck===null)return 'Game ended';
+    return inCheck?(turn==='w'?'Black':'White')+' wins by Checkmate':'Draw by Stalemate';
+  }
+  // Only provably dead orthodox material patterns; custom pieces are not guessed.
+  const material=boardData(j).flatMap((row,y)=>row.map((p,x)=>p?{...p,squareColor:(x+y)%2}:null)).filter(Boolean).filter(p=>p.id!=='king');
+  if(!material.length||(material.length===1&&['bishop','knight'].includes(material[0].id))||
+     (material.length>0&&material.every(p=>p.id==='bishop'&&p.squareColor===material[0].squareColor)))return 'Draw by Insufficient Material';
+  if(Number(halfmove)>=100)return 'Draw by 50-Move Rule';
+  const key=repetitionKey(j);
+  if(history.filter(k=>k===key).length>=3)return 'Draw by Threefold Repetition';
+  return null;
+}
+function terminalKingInCheck(j,turn){
+  const b=boardData(j), side=turn==='w'?0:1;
+  let king=null, occupied=0;
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    const p=b[y][x];if(p){occupied++;if(p.id==='king'&&p.side===side)king=squareName(x,y);}
+  }
+  if(!king||occupied!==j.fen.split(' ')[0].replace(/[^a-z]/gi,'').length)return null;
+  let unknown=false;
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+    const p=b[y][x];if(!p||p.side===side)continue;
+    if(!['pawn','king','knight','bishop','rook','queen','fox','gryphon'].includes(p.id)&&!/^[WF DANCZBRQ]+$/.test(by[p.id]?.betza||'')){unknown=true;continue;}
+    if(potentialMoves(b,squareName(x,y),p).get(king)==='capture')return true;
+  }
+  return unknown?null:false;
+}
+function updateGameResult(j){
+  resultDismissed=false;
+  repetitionHistory.length=Math.min(repetitionHistory.length,moves.length+1);
+  repetitionHistory[moves.length]=repetitionKey(j);
+  gameResult=detectGameResult(j,repetitionHistory);
+  if(gameResult)auto=false;
+}
+function renderGameResult(){
+  if(mode!=='play'||!gameResult||resultDismissed)return;
+  const banner=document.createElement('div');banner.className='game-result-banner';
+  banner.textContent=gameResult;$('board').append(banner);
+}
+const turnMessage=()=>gameResult||(!position?.legal.length?'No legal moves — game ended.':gameType==='computer'?(computerTurn()?'Computer to move.':'Your move.'):(position.fen.split(' ')[1]==='w'?'White':'Black')+' to move.');
 
 const sides=['White','Black'], files='abcdefgh';
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -51,7 +107,7 @@ function button(text,fn){let e=document.createElement('button');e.textContent=te
 function budget(){return Number($('budget').value)||31}
 function valid(a){return sum(a)<=budget()&&a.every((id,i)=>!id||id==='king'||a.filter(x=>x===id).length<=2)}
 function saveLocal(){try{localStorage.setItem('faerie-lab',JSON.stringify({armies,salary,budget:budget(),enforce:$('enforce').checked,results,liveEval:$('liveEval').checked}))}catch(e){}}
-function resetState(){pendingPromotion=null;generation++;auto=false;autoPair=null;lastAutoPair=null;position=null;moves=[];from=null;lastMoveSquares=null;clearBoardPreview();last=null;mode='edit';gameType='local';invalidateEval();render();updateIni();saveLocal();scheduleLive()}
+function resetState(){resultDismissed=false;gameResult=null;repetitionHistory=[];pendingPromotion=null;generation++;auto=false;autoPair=null;lastAutoPair=null;position=null;moves=[];from=null;lastMoveSquares=null;clearBoardPreview();last=null;mode='edit';gameType='local';invalidateEval();render();updateIni();saveLocal();scheduleLive()}
 function editArmy(side,arr){if($('enforce').checked&&!valid(arr)){say('Recruitment exceeds budget or duplicate limit.');return}armies[side]=arr;resetState()}
 function swap(side,a,b){if(a===4||b===4)return;let v=armies[side].slice();[v[a],v[b]]=[v[b],v[a]];sel={side,col:b};editArmy(side,v)}
 function select(id){if(sel.col===4)return;let a=armies[sel.side].slice();a[sel.col]=id;editArmy(sel.side,a);inspect(id,sel.side)}
@@ -126,7 +182,7 @@ function potentialMoves(b,sq,p){
 function updateBoardHints(){
   const squares=$('board').querySelectorAll('.sq');
   for(const e of squares)e.classList.remove('legal','potential','capture');
-  if(mode!=='play'||!position)return;
+  if(mode!=='play'||!position||gameResult)return;
   const b=boardData(), sq=from||hoverSquare||inspectedSquare;if(!sq)return;
   const p=squareAt(b,sq);if(!p)return;
   const turn=position.fen.split(' ')[1]==='w'?0:1, own=p.side===turn&&!(gameType==='computer'&&p.side!==(humanSide==='w'?0:1));
@@ -163,7 +219,7 @@ async function animateBoardMove(plan){
   }
   try{await Promise.all(motions.map(m=>m.anim.finished.catch(()=>{})));}finally{for(const {shell,src} of motions){shell.remove();src.style.visibility='';}}
 }
-function renderBoard(){let el=$('board');el.replaceChildren();let b=boardData();for(let iy=0;iy<8;iy++)for(let ix=0;ix<8;ix++){let y=flip?7-iy:iy,x=flip?7-ix:ix,p=b[y][x],sq=files[x]+(8-y),side=y===0?1:0,e=button('',()=>clickSquare(x,y,sq,p));e.draggable=false;e.className='sq '+((x+y)%2?'dark':'light');e.dataset.square=sq;e.setAttribute('aria-label',sq+(p?` ${sides[p.side]} ${by[p.id].name}`:''));if(p){e.classList.add('occupied');e.append(boardPiece(p));e.onpointerenter=ev=>{if(ev.pointerType==='mouse'){inspect(p.id,p.side);hoverSquare=sq;updateBoardHints()}};e.onpointerleave=ev=>{if(ev.pointerType==='mouse'&&hoverSquare===sq){hoverSquare=null;updateBoardHints()}}}if(ix===0||iy===7){let c=document.createElement('span');c.className='coord';c.textContent=sq;e.append(c)}if(mode==='edit'&&(y===0||y===7)&&sel.side===side&&sel.col===x||mode==='play'&&from===sq)e.classList.add('selected');if(mode==='play'&&(lastMoveSquares||moves.at(-1)?.slice(0,4).match(/[a-h][1-8]/g)||[]).includes(sq))e.classList.add('last-move');if(mode==='edit'&&(y===0||y===7)&&x!==4){e.draggable=!!p&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;e.ondragstart=ev=>{drag={side,col:x};ev.dataTransfer.setData('text/plain',sq)};e.ondragover=ev=>ev.preventDefault();e.ondrop=ev=>{ev.preventDefault();if(drag?.side===side)swap(side,drag.col,x);drag=null}}el.append(e)}updateBoardHints();renderPromotion()}
+function renderBoard(){let el=$('board');el.replaceChildren();let b=boardData();for(let iy=0;iy<8;iy++)for(let ix=0;ix<8;ix++){let y=flip?7-iy:iy,x=flip?7-ix:ix,p=b[y][x],sq=files[x]+(8-y),side=y===0?1:0,e=button('',()=>clickSquare(x,y,sq,p));e.draggable=false;e.className='sq '+((x+y)%2?'dark':'light');e.dataset.square=sq;e.setAttribute('aria-label',sq+(p?` ${sides[p.side]} ${by[p.id].name}`:''));if(p){e.classList.add('occupied');e.append(boardPiece(p));e.onpointerenter=ev=>{if(ev.pointerType==='mouse'){inspect(p.id,p.side);hoverSquare=sq;updateBoardHints()}};e.onpointerleave=ev=>{if(ev.pointerType==='mouse'&&hoverSquare===sq){hoverSquare=null;updateBoardHints()}}}if(ix===0||iy===7){let c=document.createElement('span');c.className='coord';c.textContent=sq;e.append(c)}if(mode==='edit'&&(y===0||y===7)&&sel.side===side&&sel.col===x||mode==='play'&&from===sq)e.classList.add('selected');if(mode==='play'&&(lastMoveSquares||moves.at(-1)?.slice(0,4).match(/[a-h][1-8]/g)||[]).includes(sq))e.classList.add('last-move');if(mode==='edit'&&(y===0||y===7)&&x!==4){e.draggable=!!p&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;e.ondragstart=ev=>{drag={side,col:x};ev.dataTransfer.setData('text/plain',sq)};e.ondragover=ev=>ev.preventDefault();e.ondrop=ev=>{ev.preventDefault();if(drag?.side===side)swap(side,drag.col,x);drag=null}}el.append(e)}updateBoardHints();renderPromotion();renderGameResult()}
 function render(){
   const locked=busy||auto||counterBusy();
   for(const id of ['autoWhite','autoBlack','network'])$(id).disabled=locked;
@@ -174,7 +230,9 @@ function render(){
   for(const id of ['play','playComputer','humanSide'])$(id).disabled=locked;
   $('history').textContent=moves.map((m,i)=>(i%2===0?`${i/2+1}. `:'')+m).join(' ');
   for(const id of ['analyze','step','auto'])$(id).disabled=!engine||locked;
-  $('analyze').disabled||=computerTurn();
+  $('analyze').disabled||=computerTurn()||!!gameResult;
+  $('step').disabled||=!!gameResult;
+  $('auto').disabled||=!!gameResult;
   $('step').disabled||=mode==='play'&&gameType==='computer';
   $('stop').disabled=!auto;
   $('undo').disabled=locked||!canUndo();
@@ -196,17 +254,17 @@ function invalidateEval(){
   $('retryLive').hidden=true;evalKey=null;last=null;
   $('pv').textContent='';$('eval').textContent='—';$('liveScore').textContent='—';$('liveState').textContent='';
 }
-function canLive(){return !counterBusy()&&$('liveEval').checked&&engine&&!busy&&!auto&&!computerTurn()&&!liveRunning&&evalKey!==positionKey()}
+function canLive(){return !gameResult&&!counterBusy()&&$('liveEval').checked&&engine&&!busy&&!auto&&!computerTurn()&&!liveRunning&&evalKey!==positionKey()}
 function scheduleLive(){clearTimeout(liveTimer);if(canLive())liveTimer=setTimeout(runLive,220)}
 async function runLive(){
   if(!canLive())return;
   let key=positionKey(),epoch=liveEpoch;liveRunning=true;
-  const current=()=>key===positionKey()&&epoch===liveEpoch&&$('liveEval').checked&&!busy&&!auto&&!computerTurn()&&evalKey!==key;
+  const current=()=>!gameResult&&key===positionKey()&&epoch===liveEpoch&&$('liveEval').checked&&!busy&&!auto&&!computerTurn()&&evalKey!==key;
   try{let j=await post('/api/engine',{armies:clone(armies),moves:moves.slice(),action:'analyze',ms:Math.min(800,Number($('ms').value)||800)});if(current())showEval(j)}
   catch(e){if(current()){evalKey=key;$('retryLive').hidden=false;$('liveState').textContent='Live evaluation unavailable: '+e.message;$('liveScore').textContent='—';$('eval').textContent='—'}}
   finally{liveRunning=false;scheduleLive()}
 }
-async function start(){if(busy)return false;pendingPromotion=null;if(!engine){say(window.faerieWeb?'Browser engine unavailable. Reload the page or check the compiled engine files.':'Install Fairy-Stockfish in the engine folder, then refresh.');return false}let g=generation;busy=true;render();try{let j=await request();if(g!==generation)return false;position=j;mode='play';from=null;lastMoveSquares=null;clearBoardPreview();say(turnMessage());return true}catch(e){say(e.message);return false}finally{busy=false;render()}}
+async function start(){if(busy)return false;pendingPromotion=null;if(!engine){say(window.faerieWeb?'Browser engine unavailable. Reload the page or check the compiled engine files.':'Install Fairy-Stockfish in the engine folder, then refresh.');return false}let g=generation;busy=true;render();try{let j=await request();if(g!==generation)return false;position=j;mode='play';updateGameResult(j);from=null;lastMoveSquares=null;clearBoardPreview();say(turnMessage());return true}catch(e){say(e.message);return false}finally{busy=false;render()}}
 async function beginMatch(type='local'){
   if(busy||auto||counterBusy())return false;
   gameType=type;humanSide=$('humanSide').value;from=null;
@@ -287,6 +345,7 @@ async function clickSquare(x,y,sq,p){
     say(x===4?'King is fixed on the e-file.':'Choose a recruit or drag to swap.');return;
   }
   if(!position||pendingPromotion)return;
+  if(gameResult){resultDismissed=true;$('board').querySelector('.game-result-banner')?.remove();if(p)inspect(p.id,p.side);return;}
   if(busy||auto||counterBusy()||computerTurn()){if(p)inspect(p.id,p.side);from=null;hoverSquare=null;inspectedSquare=p?sq:null;updateBoardHints();return;}
   let candidates=from?position.legal.filter(m=>m.startsWith(from+sq)):[];
   if(candidates.length){
@@ -298,10 +357,10 @@ async function clickSquare(x,y,sq,p){
   if(p)inspect(p.id,p.side);
 }
 async function playMove(m){
-  if(!position?.legal.includes(m)||busy)return false;
+  if(gameResult||!position?.legal.includes(m)||busy)return false;
   pendingPromotion=null;
   let g=generation,before=boardData(),previousHighlight=lastMoveSquares;busy=true;moves.push(m);invalidateEval();from=null;clearBoardPreview();lastMoveSquares=previousHighlight||[];render();
-  try{let j=await request();if(g!==generation)return false;const plan=animationPlan(m,before,boardData(j));lastMoveSquares=plan.flat();for(const e of $('board').querySelectorAll('.sq'))e.classList.toggle('last-move',lastMoveSquares.includes(e.dataset.square));await animateBoardMove(plan);if(g!==generation)return false;position=j;clearBoardPreview();if(!j.legal.length){showEval(j);auto=false}say(turnMessage());return true}
+  try{let j=await request();if(g!==generation)return false;const plan=animationPlan(m,before,boardData(j));lastMoveSquares=plan.flat();for(const e of $('board').querySelectorAll('.sq'))e.classList.toggle('last-move',lastMoveSquares.includes(e.dataset.square));await animateBoardMove(plan);if(g!==generation)return false;position=j;clearBoardPreview();updateGameResult(j);if(gameResult){showEval(j);auto=false}say(turnMessage());return true}
   catch(e){if(g===generation){moves.pop();lastMoveSquares=previousHighlight;invalidateEval();say(e.message);auto=false}return false}
   finally{busy=false;render()}
 }
@@ -309,7 +368,7 @@ async function analyze(step=false){
   if(busy||counterBusy())return false;
   if(pendingPromotion){if(step)closePromotion();else return false;}
   if(mode!=='play'&&!(await start()))return false;
-  if(!position?.legal.length){auto=false;render();return false}
+  if(gameResult||!position?.legal.length){auto=false;render();return false}
   if(step==='computer'&&!computerTurn()||step===true&&gameType==='computer')return false;
   let g=generation;busy=true;render();let best=null;
   try{
@@ -330,4 +389,4 @@ async function analyze(step=false){
 }
 function download(name,text,type='application/json'){let u=URL.createObjectURL(new Blob([text],{type}));let a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function renderResults(){let el=$('results');el.replaceChildren();for(let r of results.slice().reverse()){let d=document.createElement('div');d.className='result';d.textContent=`${r.when} · ${r.white} vs ${r.black} · ${r.evaluation} · ${r.moves.length} plies · ${r.note}`;el.append(d)}}
-(async()=>{roster=await(await fetch('roster.json')).json();by=Object.fromEntries(roster.map(p=>[p.id,p]));salary=Object.fromEntries(roster.map(p=>[p.id,p.salary]));try{let s=JSON.parse(localStorage.getItem('faerie-lab')||'null');if(s){$('liveEval').checked=s.liveEval!==false;armies=s.armies;Object.assign(salary,s.salary);$('budget').value=s.budget;$('enforce').checked=s.enforce;results=s.results||[]}}catch(e){}$('computerStrength').oninput=()=>setComputerStrength(Number($('computerStrength').value));renderComputerStrength();$('boardView').value=boardView;$('boardView').onchange=()=>setBoardView($('boardView').value);$('network').onchange=()=>{liveEpoch++;invalidateEval();updateIni();render();say('Evaluator: '+networkChoice()+' — new counter searches use this evaluator.');};$('retryLive').onclick=()=>{evalKey=null;$('retryLive').hidden=true;scheduleLive()};$('liveEval').onchange=()=>{$('retryLive').hidden=true;liveEpoch++;clearTimeout(liveTimer);$('liveState').textContent='';if($('liveEval').checked){evalKey=null;scheduleLive()}else{$('liveScore').textContent='—'}saveLocal()};$('filter').oninput=renderCatalog;$('budget').onchange=()=>{renderBars();saveLocal()};$('enforce').onchange=saveLocal;$('edit').onclick=resetState;$('play').onclick=()=>beginMatch('local');$('playComputer').onclick=()=>beginMatch('computer');$('humanSide').onchange=()=>{if(mode==='play'&&gameType==='computer')beginMatch('computer')};$('reverse').onclick=()=>{armies.reverse();resetState()};$('flip').onclick=()=>{flip=!flip;renderBoard()};$('restart').onclick=async()=>{if(busy||auto||counterBusy())return;const type=gameType;resetState();if(engine)await beginMatch(type)};$('analyze').onclick=()=>analyze();$('step').onclick=()=>analyze(true);$('auto').onclick=async()=>{const pair=autoChoices();const available=new Set([...$('network').options].map(o=>o.value));if(Object.values(pair).some(n=>!available.has(n))){say('An auto play evaluator is unavailable. Refresh or choose another model.');return;}if(Object.values(pair).some(n=>n!=='classical')&&armies.flat().some(id=>['hawk','falcon'].includes(id))){say('Neural evaluators do not support Hawk or Falcon. Choose Classical for both sides or change the armies.');return;}if(busy||auto||counterBusy())return;gameType='local';if(mode!=='play'&&!(await start()))return;autoPair=pair;lastAutoPair={...pair};auto=true;render();while(auto&&position?.legal.length){if(!(await analyze('auto')))break;await new Promise(r=>setTimeout(r,100))}auto=false;autoPair=null;render()};$('stop').onclick=()=>{auto=false;render();say('Auto play stopped after current search.')};$('undo').onclick=undoMove;$('copy').onclick=async()=>{if(!ini)return;try{await navigator.clipboard.writeText(ini);say('INI copied.')}catch(e){say('Clipboard unavailable. Use Download INI.')}};$('download').onclick=()=>ini&&download('variants.ini',ini,'text/plain');$('save').onclick=()=>download('faerie-armies.json',JSON.stringify({armies,salary,budget:budget()},null,2));$('load').onclick=()=>$('loadFile').click();$('loadFile').onchange=async()=>{try{let f=$('loadFile').files[0];if(!f)return;let j=JSON.parse(await f.text());if(!Array.isArray(j.armies)||j.armies.length!==2||j.armies.some(a=>!Array.isArray(a)||a.length!==8||a[4]!=='king'||a.some((id,i)=>id!==null&&(!by[id]||id==='pawn'||(id==='king'&&i!==4)||!by[id].symbol))))throw Error('Invalid army file');armies=j.armies;for(let id in j.salary)if(by[id]&&!['king','pawn'].includes(id)&&Number.isInteger(j.salary[id])&&j.salary[id]>=1&&j.salary[id]<=50)salary[id]=j.salary[id];if(Number.isInteger(j.budget)&&j.budget>=7&&j.budget<=100)$('budget').value=j.budget;resetState()}catch(e){say(e.message)}finally{$('loadFile').value=''}};$('record').onclick=()=>{let note=prompt('Result or notes (optional):','');if(note===null)return;results.push({when:new Date().toLocaleString(),armies:clone(armies),salary:clone(salary),white:sum(armies[0]),black:sum(armies[1]),budget:budget(),evaluation:evalKey===positionKey()?$('eval').textContent:'— (not evaluated)',moves:moves.slice(),note,ini,engine:last?.name||null,network:last?.network||networkChoice(),autoEvaluators:lastAutoPair?{...lastAutoPair}:null,depth:last?.depth||null});saveLocal();renderResults()};$('exportResults').onclick=()=>download('faerie-experiments.json',JSON.stringify(results,null,2));render();renderResults();updateIni();await status()})().catch(e=>say(e.message));
+(async()=>{roster=await(await fetch('roster.json')).json();by=Object.fromEntries(roster.map(p=>[p.id,p]));salary=Object.fromEntries(roster.map(p=>[p.id,p.salary]));try{let s=JSON.parse(localStorage.getItem('faerie-lab')||'null');if(s){$('liveEval').checked=s.liveEval!==false;armies=s.armies;Object.assign(salary,s.salary);$('budget').value=s.budget;$('enforce').checked=s.enforce;results=s.results||[]}}catch(e){}$('computerStrength').oninput=()=>setComputerStrength(Number($('computerStrength').value));renderComputerStrength();$('boardView').value=boardView;$('boardView').onchange=()=>setBoardView($('boardView').value);$('network').onchange=()=>{liveEpoch++;invalidateEval();updateIni();render();say('Evaluator: '+networkChoice()+' — new counter searches use this evaluator.');};$('retryLive').onclick=()=>{evalKey=null;$('retryLive').hidden=true;scheduleLive()};$('liveEval').onchange=()=>{$('retryLive').hidden=true;liveEpoch++;clearTimeout(liveTimer);$('liveState').textContent='';if($('liveEval').checked){evalKey=null;scheduleLive()}else{$('liveScore').textContent='—'}saveLocal()};$('filter').oninput=renderCatalog;$('budget').onchange=()=>{renderBars();saveLocal()};$('enforce').onchange=saveLocal;$('edit').onclick=resetState;$('play').onclick=()=>beginMatch('local');$('playComputer').onclick=()=>beginMatch('computer');$('humanSide').onchange=()=>{if(mode==='play'&&gameType==='computer')beginMatch('computer')};$('reverse').onclick=()=>{armies.reverse();resetState()};$('flip').onclick=()=>{flip=!flip;renderBoard()};$('restart').onclick=async()=>{if(busy||auto||counterBusy())return;const type=gameType;resetState();if(engine)await beginMatch(type)};$('analyze').onclick=()=>analyze();$('step').onclick=()=>analyze(true);$('auto').onclick=async()=>{const pair=autoChoices();const available=new Set([...$('network').options].map(o=>o.value));if(Object.values(pair).some(n=>!available.has(n))){say('An auto play evaluator is unavailable. Refresh or choose another model.');return;}if(Object.values(pair).some(n=>n!=='classical')&&armies.flat().some(id=>['hawk','falcon'].includes(id))){say('Neural evaluators do not support Hawk or Falcon. Choose Classical for both sides or change the armies.');return;}if(busy||auto||counterBusy())return;gameType='local';if(mode!=='play'&&!(await start()))return;autoPair=pair;lastAutoPair={...pair};auto=true;render();while(auto&&!gameResult&&position?.legal.length){if(!(await analyze('auto')))break;await new Promise(r=>setTimeout(r,100))}auto=false;autoPair=null;render()};$('stop').onclick=()=>{auto=false;render();say('Auto play stopped after current search.')};$('undo').onclick=undoMove;$('copy').onclick=async()=>{if(!ini)return;try{await navigator.clipboard.writeText(ini);say('INI copied.')}catch(e){say('Clipboard unavailable. Use Download INI.')}};$('download').onclick=()=>ini&&download('variants.ini',ini,'text/plain');$('save').onclick=()=>download('faerie-armies.json',JSON.stringify({armies,salary,budget:budget()},null,2));$('load').onclick=()=>$('loadFile').click();$('loadFile').onchange=async()=>{try{let f=$('loadFile').files[0];if(!f)return;let j=JSON.parse(await f.text());if(!Array.isArray(j.armies)||j.armies.length!==2||j.armies.some(a=>!Array.isArray(a)||a.length!==8||a[4]!=='king'||a.some((id,i)=>id!==null&&(!by[id]||id==='pawn'||(id==='king'&&i!==4)||!by[id].symbol))))throw Error('Invalid army file');armies=j.armies;for(let id in j.salary)if(by[id]&&!['king','pawn'].includes(id)&&Number.isInteger(j.salary[id])&&j.salary[id]>=1&&j.salary[id]<=50)salary[id]=j.salary[id];if(Number.isInteger(j.budget)&&j.budget>=7&&j.budget<=100)$('budget').value=j.budget;resetState()}catch(e){say(e.message)}finally{$('loadFile').value=''}};$('record').onclick=()=>{let note=prompt('Result or notes (optional):','');if(note===null)return;results.push({when:new Date().toLocaleString(),armies:clone(armies),salary:clone(salary),white:sum(armies[0]),black:sum(armies[1]),budget:budget(),evaluation:evalKey===positionKey()?$('eval').textContent:'— (not evaluated)',moves:moves.slice(),note,ini,engine:last?.name||null,network:last?.network||networkChoice(),autoEvaluators:lastAutoPair?{...lastAutoPair}:null,depth:last?.depth||null});saveLocal();renderResults()};$('exportResults').onclick=()=>download('faerie-experiments.json',JSON.stringify(results,null,2));render();renderResults();updateIni();await status()})().catch(e=>say(e.message));
