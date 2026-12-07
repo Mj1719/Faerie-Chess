@@ -14,13 +14,13 @@ function counterSettings(){
   return {side,prices,strengths,cap,target,exact:$('counterExact').checked,experimental:$('counterExperimental').checked,ms:Number($('counterMs').value),verifyMs:Math.min(800,Number($('ms').value)||800),bent:bentReady,network:networkChoice()};
 }
 function counterCost(a,s){return recruitSlots.reduce((n,i)=>n+s.prices[a[i]],0)}
-function counterLegal(a,s){if(!a||a.length!==8||a[4]!=='king')return false;let counts={};for(let i of recruitSlots){let id=a[i];if(!Object.hasOwn(s.prices,id)|| (counts[id]=(counts[id]||0)+1)>2 || (id==='dragon'&&counts[id]>1))return false}let cost=counterCost(a,s);return cost<=s.cap&&(!s.exact||cost===s.cap)}
+function counterLegal(a,s){if(!a||a.length!==8||a[4]!=='king')return false;let counts={};for(let i of recruitSlots){let id=a[i];if(!Object.hasOwn(s.prices,id)|| (counts[id]=(counts[id]||0)+1)>2)return false}let cost=counterCost(a,s);return cost<=s.cap&&(!s.exact||cost===s.cap)}
 // Use a bounded knapsack over recruit types (7 slots, at most two copies).
 // Count legal completions for unbiased random compositions; separately maximize
 // a randomized prior based on original roster values, never experimental costs.
 // The prior only proposes candidates: the engine alone determines their rank.
 function makeSampler(s){
-  const ids=Object.keys(s.prices),memo=new Map(),maxCopies=id=>id==='dragon'?1:2;
+  const ids=Object.keys(s.prices),memo=new Map(),maxCopies=()=>2;
   function ways(i,n,left){
     if(n===0)return (s.exact?left===0:left>=0)?1:0;
     if(left<0||i===ids.length||n>2*(ids.length-i))return 0;

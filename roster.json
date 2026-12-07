@@ -1998,8 +1998,149 @@
     "symbol": "x",
     "salary": 5,
     "betza": "BD",
-    "art": {},
-    "experimental": true
+    "art": {
+      "white": {
+        "card": "cards/viper-white.png",
+        "project": "projects/viper-white.faerie.json",
+        "rules": "Leaps (2,0) or slides diagonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/faerie-chess-viper.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-viper.svg"
+      },
+      "black": {
+        "card": "cards/viper-black.png",
+        "project": "projects/viper-black.faerie.json",
+        "rules": "Leaps (2,0) or slides diagonally",
+        "printedSalary": 5,
+        "icon": "assets/icons/faerie-chess-viper.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": true
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-viper.svg"
+      }
+    },
+    "experimental": false
   },
   {
     "name": "Paladin",
@@ -3580,6 +3721,356 @@
           }
         ],
         "glyph": "lib:Chess_tile_qd.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
+    "name": "Tiger",
+    "id": "tiger",
+    "symbol": "t",
+    "salary": 13,
+    "betza": "WFNDA",
+    "art": {
+      "white": {
+        "card": "cards/tiger-white.png",
+        "project": "projects/tiger-white.faerie.json",
+        "rules": "Steps in any direction or leaps (2,0) (2,1) or (2,2)",
+        "printedSalary": 13,
+        "icon": "assets/icons/faerie-chess-tiger.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          }
+        ],
+        "glyph": "lib:faerie-chess-tiger.svg"
+      },
+      "black": {
+        "card": "cards/tiger-black.png",
+        "project": "projects/tiger-black.faerie.json",
+        "rules": "Steps in any direction or leaps (2,0) (2,1) or (2,2)",
+        "printedSalary": 13,
+        "icon": "assets/icons/faerie-chess-tiger.svg",
+        "movements": [
+          {
+            "dx": 1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 0,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": -1,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": -1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "travel": "step",
+            "role": "both"
+          },
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 1,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -2,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": -1,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "leap",
+            "role": "both",
+            "showJumpRoute": false
+          }
+        ],
+        "glyph": "lib:faerie-chess-tiger.svg"
       }
     },
     "experimental": false
