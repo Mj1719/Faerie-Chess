@@ -5,7 +5,8 @@ export function createConfig(roster, registry) {
   const {identities, experimental, version} = registry;
   const slots = new Map(identities.map(row => [row[0],row[3]]));
   const aliases = new Set(experimental);
-  return function config(armies) {
+  return function config(armies, foxLeaper=false) {
+    if(typeof foxLeaper!=='boolean')throw Error('Invalid Fox movement setting.');
     if (!Array.isArray(armies) || armies.length !== 2) throw Error('Expected white and black armies.');
     const used = new Set(['pawn','king']);
     for (const army of armies) {
@@ -42,7 +43,7 @@ export function createConfig(roster, registry) {
     const rights=[[0,7,'K'],[0,0,'Q'],[1,7,'k'],[1,0,'q']].filter(([s,j])=>armies[s][j]).map(x=>x[2]).join('')||'-';
     const fen=`${ranks[1]}/pppppppp/8/8/8/8/PPPPPPPP/${ranks[0]} w ${rights} - 0 1`;
     const custom=roster.filter(p=>symbols.has(p.id)&&p.betza).sort((a,b)=>slots.get(a.id)-slots.get(b.id));
-    const ini=['[faerie-lab:chess]',...custom.map(p=>`customPiece${slots.get(p.id)} = ${symbols.get(p.id)}:${p.betza}`),`startFen = ${fen}`,'castling = true','castlingRookPieces = '+[...corners].sort().join(''),'promotionPieceTypesWhite = '+promos[0],'promotionPieceTypesBlack = '+promos[1],'pieceToCharTable = -',''].join('\n');
+    const ini=['[faerie-lab:chess]',...custom.map(p=>`customPiece${slots.get(p.id)} = ${symbols.get(p.id)}:${p.id==='fox'&&foxLeaper?'WN':p.betza}`),`startFen = ${fen}`,'castling = true','castlingRookPieces = '+[...corners].sort().join(''),'promotionPieceTypesWhite = '+promos[0],'promotionPieceTypesBlack = '+promos[1],'pieceToCharTable = -',''].join('\n');
     return {ini,fen,symbols:Object.fromEntries([...symbols].map(([id,sym])=>[sym,id])),identityVersion:version};
   };
 }

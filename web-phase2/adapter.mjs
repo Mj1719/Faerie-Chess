@@ -36,12 +36,12 @@ export function createAdapter({config,workerFactory,timeout=45000}) {
     status:()=>serialized(async()=>{const engine=await identify();return {engine,bent:true,bentEngine:engine,nnue:false,networks:[],networkLabels:{},browser:true};}),
     async post(path,data={}){
       requireClassical(data);
-      if(path==='/api/config')return config(data.armies);
+      if(path==='/api/config')return config(data.armies,data.foxLeaper??false);
       if(path!=='/api/engine')throw Error('This function is only available in the installed Laboratory.');
       const action=data.action??'position';
       if(action==='counter-close')return serialized(()=>({closed:true})); // bridge clears search per request and replaces old variant
       if(!['position','analyze','counter','computer'].includes(action))throw Error('Unsupported engine action.');
-      const c=config(data.armies), moves=data.moves??[];
+      const c=config(data.armies,data.foxLeaper??false), moves=data.moves??[];
       if(!Array.isArray(moves)||moves.length>1000||moves.some(m=>typeof m!=='string'||!(/^[a-h][1-8][a-h][1-8][a-z]?$/.test(m))))throw Error('Invalid move list.');
       if(action==='counter'&&moves.length)throw Error('Counter search requires a starting position.');
       const ms=Number(data.ms??(action==='counter'?100:800));
