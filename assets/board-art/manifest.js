@@ -160,8 +160,16 @@ window.FAERIE_BOARD_ART = {
     "emblem": "assets/board-art/elk-black-emblem.png",
     "portrait": "assets/board-art/elk-black-portrait.jpg"
   },
-  "viper-white": {},
-  "viper-black": {},
+  "viper-white": {
+    "icon": "assets/board-art/viper-white-icon.png",
+    "emblem": "assets/board-art/viper-white-emblem.png",
+    "portrait": "assets/board-art/viper-white-portrait.jpg"
+  },
+  "viper-black": {
+    "icon": "assets/board-art/viper-black-icon.png",
+    "emblem": "assets/board-art/viper-black-emblem.png",
+    "portrait": "assets/board-art/viper-black-portrait.jpg"
+  },
   "paladin-white": {
     "icon": "assets/board-art/paladin-white-icon.png",
     "emblem": "assets/board-art/paladin-white-emblem.png",
@@ -269,5 +277,15 @@ window.FAERIE_BOARD_ART = {
   "ram-white": {},
   "ram-black": {},
   "lynx-white": {},
-  "lynx-black": {}
+  "lynx-black": {},
+  "tiger-white": {
+    "icon": "assets/board-art/tiger-white-icon.png",
+    "emblem": "assets/board-art/tiger-white-emblem.png",
+    "portrait": "assets/board-art/tiger-white-portrait.jpg"
+  },
+  "tiger-black": {
+    "icon": "assets/board-art/tiger-black-icon.png",
+    "emblem": "assets/board-art/tiger-black-emblem.png",
+    "portrait": "assets/board-art/tiger-black-portrait.jpg"
+  }
 };
