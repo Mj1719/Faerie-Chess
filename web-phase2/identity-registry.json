@@ -177,8 +177,8 @@
     [
       "ram",
       "RA",
-      null,
-      null
+      "r",
+      24
     ],
     [
       "lynx",
@@ -196,6 +196,7 @@
   "experimental": [
     "falcon",
     "hawk",
+    "ram",
     "tiger"
   ],
   "version": 1

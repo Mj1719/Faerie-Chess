@@ -660,6 +660,100 @@
     "experimental": false
   },
   {
+    "name": "Ram",
+    "id": "ram",
+    "symbol": "r",
+    "salary": 2,
+    "betza": "R2",
+    "art": {
+      "white": {
+        "card": "cards/ram-white.png",
+        "project": "projects/ram-white.faerie.json",
+        "rules": "Slides up to 2 orthogonally",
+        "printedSalary": 2,
+        "icon": "assets/icons/faerie-chess-ram.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-ram.svg"
+      },
+      "black": {
+        "card": "cards/ram-black.png",
+        "project": "projects/ram-black.faerie.json",
+        "rules": "Slides up to 2 orthogonally",
+        "printedSalary": 2,
+        "icon": "assets/icons/faerie-chess-ram.svg",
+        "movements": [
+          {
+            "dx": 2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": -2,
+            "dy": 0,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          },
+          {
+            "dx": 0,
+            "dy": -2,
+            "travel": "slide",
+            "role": "both",
+            "finite": true,
+            "showTraversed": true
+          }
+        ],
+        "glyph": "lib:faerie-chess-ram.svg"
+      }
+    },
+    "experimental": false
+  },
+  {
     "name": "Knight",
     "id": "knight",
     "symbol": "n",
@@ -4566,15 +4660,6 @@
     "symbol": "g",
     "salary": 5,
     "betza": "NA",
-    "art": {},
-    "experimental": true
-  },
-  {
-    "name": "Ram",
-    "id": "ram",
-    "symbol": "",
-    "salary": 3,
-    "betza": null,
     "art": {},
     "experimental": true
   },

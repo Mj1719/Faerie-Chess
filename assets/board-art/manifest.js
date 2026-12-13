@@ -274,8 +274,16 @@ window.FAERIE_BOARD_ART = {
   "hawk-black": {},
   "falcon-white": {},
   "falcon-black": {},
-  "ram-white": {},
-  "ram-black": {},
+  "ram-white": {
+    "icon": "assets/board-art/ram-white-icon.png",
+    "emblem": "assets/board-art/ram-white-emblem.png",
+    "portrait": "assets/board-art/ram-white-portrait.jpg"
+  },
+  "ram-black": {
+    "icon": "assets/board-art/ram-black-icon.png",
+    "emblem": "assets/board-art/ram-black-emblem.png",
+    "portrait": "assets/board-art/ram-black-portrait.jpg"
+  },
   "lynx-white": {},
   "lynx-black": {},
   "tiger-white": {
